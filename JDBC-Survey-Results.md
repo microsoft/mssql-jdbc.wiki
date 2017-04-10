@@ -8,7 +8,7 @@ Number of Respondents: **45**
 
 Question|Results
 --|---------
-What is your build system of choice?|73.33% Maven<br/>28.89% Gradle</br>6.67% Ant</br>
+What is your build system of choice?|73.33% Maven<br/>28.89% Gradle<br/>6.67% Ant</br>
 How do you obtain the JDBC driver?|86.67% Download jar or add as dependency from Maven Central<br/>13.33% Download jar from Microsoft Download Center<br/>13.33% Download jar from GitHub
 What version(s) of Java do your applications use?|95.56% Java 8<br/>28.89% Java 7<br/>6.67% Java 9<br/>4.44% Java 6
 What type of JVM do you use?|88.89% Oracle JVM<br/>37.78% OpenJDK<br/>4.44% IBM JVM<br/>2.22% IcedTea<br/>2.22% Azul
