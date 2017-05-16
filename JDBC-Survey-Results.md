@@ -144,3 +144,32 @@ Internationalized Domain Names | 0.00%
 
 ### On a scale of 1 (extremely dissatisfied) to 10 (extremely satisfied), how would you rate the JDBC Driver for SQL Server?
 Average number: **7**
+
+***
+# JDBC Driver for SQL Server - Prioritization Survey
+
+Results from the survey published on April 7, 2017 and closed on May 2, 2017.
+
+Number of Respondents: **43**
+
+*All questions below allowed multiple answers. As a result, %s in results below do not always total 100%.* 
+
+### What features/improvements would you like to see in the JDBC Driver for SQL Server? Please rank the options below.
+Feature | 1 | 2 | 3 | 4 | 5 | Score
+--|--|--|--|--|--|--
+Multiple Active Result Sets | 0 | 28.13% | 21.88% | 21.88% | 28.13% | 2.50
+SQL Variant Data Type Support | 6.25% | 18.75% | 12.50% | 28.13% | 34.38% | 2.34
+Idle Connection Resiliency | 3.13% | 31.25 % | 43.75% | 15.63% | 6.25% | 3.09
+Bug fixes for issues reported | 42.86% | 25.71% | 14.29% | 11.43% | 5.71% | 3.89
+Other | 64.71% | 5.88% | 0.00% | 14.71% | 14.71% | 3.91
+
+### If you answered, "Other" to the question above (Q1), what would you like us to prioritize?
+Answer | Responses
+--|---------
+Fix issue [#244](https://github.com/Microsoft/mssql-jdbc/issues/244) | 25
+Performance - cache prepared statements | 2
+Kerberos support | 1 
+SocketTimeOut / Query Timeout | 1
+
+### On a scale of 1 (extremely dissatisfied) to 10 (extremely satisfied), how would you rate the JDBC Driver for SQL Server?
+Average number: **7**
