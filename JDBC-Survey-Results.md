@@ -10,7 +10,7 @@ Number of Respondents: **45**
 Answer Choice|Results
 --|---------
 Maven | 73.33%
-Grade | 28.89%
+Gradle | 28.89%
 Ant | 6.67%
 
 
