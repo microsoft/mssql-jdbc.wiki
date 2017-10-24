@@ -173,3 +173,92 @@ SocketTimeOut / Query Timeout | 1
 
 ### On a scale of 1 (extremely dissatisfied) to 10 (extremely satisfied), how would you rate the JDBC Driver for SQL Server?
 Average number: **7**
+
+***
+# JDBC Driver for SQL Server - Sentiment Survey (May & June 2017)
+
+Results from the survey published on May 2, 2017 and closed on June 30, 2017.
+
+Number of Respondents: **45**
+
+### How likely are you to recommend the JDBC Driver for SQL Server to a friend or colleague?
+Average number: **7.55**
+
+### What do we do well?
+* Performance, up-to-date with new SQL Server versions
+* You open sourced the driver!<br />Code clean and nice!<br />You guys rocks!
+* 1. Open sourced the driver. <br />2. Got answers on issues raised in your GitHub Repo.<br />3. Saw interesting conversations related to PRs.<br />4. Publishing on Maven Repo<br />5. Frequent releases on Maven. Especially frequency is good ~ monthly. (Daily will be nightmare. :) )<br />6. Good CHANGELOG.<br /><br />Things should consider: <br />1. JDK 9. OpenJDK. Your driver works on OpenJDK but better if you able to use JDK 9 specific features.<br />2. Still supporting JDK 7 so you could not use stream api , process api, CompletableFuture APIs or lambdas which might be useful for your driver implementation
+* Transparency via open sourcing the driver
+* Performance and reliability have never been an issue.
+* Open source development, which makes it easier to debug production problems with SQL Server.<br /><br />Quick response on issues and questions.
+
+### What changes would you like to see to consider giving us a higher rating?
+* Improve performance. Driver level type mapping (notably between datetime2 <--> datetime)
+* Complete support for SQLServer's beautiful spatial datatypes and functions.
+* Implement more optional JDBC functionality. Improve performance.
+* Improve driver performance, as it still slower than JTDS
+* Performance
+* I really wish I could find a traditional JavaDoc for the project. I want to be able to see the method signatures, etc. in the way that is standard across essentially all Java projects. Perhaps it exists somewhere, but I haven't been able to find it after a few minutes of poking around on the Microsoft documentation link included with the project.
+* Failover when using peer-to-peer replication
+* SQL Variant type!!!!!!!!!
+* Some additional support in the drivers for Application Roles. Ideally something in the properties.
+* Stronger support/performance for ORM layers which are common in the Java community
+
+***
+# JDBC Driver for SQL Server - Sentiment Survey (July & August 2017)
+
+Results from the survey published on July 1, 2017 and closed on August 31, 2017.
+
+Number of Respondents: **43**
+
+### How likely are you to recommend the JDBC Driver for SQL Server to a friend or colleague?
+Average number: **7.35**
+
+### What do we do well?
+* Testing. 
+* Open-sourcing code for ms sql server jdbc-drivers<br />it'll make it much more simple to debug, troubleshoot and fix any possible bugs
+
+### What changes would you like to see to consider giving us a higher rating?
+* Performance
+* Fixing all reported leaks (e.g #308)<br />Provide expected implementation of getObject() methods (#6)<br />Provide a decent implementation of getGeneratedKeys() (#245)<br />Finally, this is the only JDBC driver that I know that does not cache the PreparedStatement (#166)
+* A Microsoft product doesn't support NTLM out of the box. Whut? >A closed-source DLL is required to make NTLM work, but its not multi-platform, and our Java services are running on Linux VMs.I've tried your Kerberos implementation, but I found it impossible to configure correctly for cross-domain authentication.
+* Performance of other drivers, such as the Merlia driver from INetsoft.de, can be significantly higher than the MS driver.
+* Improve more the performance.
+* If the JDBC batch inserts would use the SQL Bulk Copy api automatically when performing batch operations, this would be very convenient. As this would prevent the need to use a separate non-standard JDBC api to efficiently load data. Also, for the existing SQLBulkCopy API, the interface on ISQLBulkRecord for the method, getColumnOrdinals() should return a SortedSet not just a Set, as it turns out the driver code in SQLBulkCopy expects the set of columnOrdinals to be an ordered set, and this is not explicit in the interface just returning a Set as a set is unordered (this is a minor thing, but it was a source of confusion for a little while when implementing a ISQLBulkRecord instance, until reading through the source code of the SQLBulkCopy class).
+* Improved performance (especially batch inserts)<br />- Bug fixes<br />- Improved error messages, exception handling
+* I can connect to our SQL Server if I use kinit -k -t /path/to/keyTab principle@DOMAIN.UW.EDU before I run my java code or tomcat application. I would like to use the keyTab directly so that the code can make a kerberos connection with out having a ticket cached.
+* More visibility on performance improvements.
+* Supporting NTLM authentication without an additional DLL. Our Java servers are Linux-based, and the DLL required is Windows-only.
+* A focus on performance to offset the recent issues exposed on github (e.g. #166). Lack of understanding how most Java application drive prepared statements throughout the industry is quite telling.
+* Performance when compared to jtds.
+* support for RSASSA-PSS certs and get started on TLS 1.3
+* Better performance, cleaner code.
+* PreparedStatement caching/optimisations for ORMs
+* complete some features that is not present now <br />and add driver for ssas service
+* Increase Performance<br />Bundle the .dll file for integrated security and automatically load it, if appropriate.
+
+***
+# JDBC Driver for SQL Server - Sentiment Survey (September 2017)
+
+Results from the survey published on September 1, 2017 and closed on September 30, 2017.
+
+Number of Respondents: **17**
+
+### How likely are you to recommend the JDBC Driver for SQL Server to a friend or colleague?
+Average number: **8.17**
+
+### What do we do well?
+* Really love the new MIT license and responsiveness on GitHub. The license is very useful to reverse engineer some of the internals, e.g. to learn how TVP are to be used, etc.
+* transparency, responsiveness
+* Drivers look stable and work reliably, I like the fact they've been open sourced.
+* Making driver MIT is helping to distribute and fix issues without license/IP concerns
+
+### What changes would you like to see to consider giving us a higher rating?
+* Ongoing support for Java 7
+* Rewrite the driver to use Netty http://netty.io
+* Can you give Gradle support. You are getting paid for not being ugly, retarded and lazy programmers.
+* Please list the differences in jre7 and jre8  artifact variations. Why use one vs the other, etc. ? Thanks.
+* Fix Github Issues + Pull Requests
+* Improve SQLBlobStream and PLPInputStream documentation. I'm having a lot of trouble streaming large data from SQL Server, always getting OutOfMemory exceptions and GC overhead.
+* Rewrite the driver using XNIO.
+
