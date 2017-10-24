@@ -190,7 +190,7 @@ Average number: **7.55**
 * 1. Open sourced the driver. <br />2. Got answers on issues raised in your GitHub Repo.<br />3. Saw interesting conversations related to PRs.<br />4. Publishing on Maven Repo<br />5. Frequent releases on Maven. Especially frequency is good ~ monthly. (Daily will be nightmare. :) )<br />6. Good CHANGELOG.<br /><br />Things should consider: <br />1. JDK 9. OpenJDK. Your driver works on OpenJDK but better if you able to use JDK 9 specific features.<br />2. Still supporting JDK 7 so you could not use stream api , process api, CompletableFuture APIs or lambdas which might be useful for your driver implementation
 * Transparency via open sourcing the driver
 * Performance and reliability have never been an issue.
-* Open source development, which makes it easier to debug production problems with SQL Server.<br /><br />Quick response on issues and questions.
+* Open source development, which makes it easier to debug production problems with SQL Server. Quick response on issues and questions.
 
 ### What changes would you like to see to consider giving us a higher rating?
 * Improve performance. Driver level type mapping (notably between datetime2 <--> datetime)
