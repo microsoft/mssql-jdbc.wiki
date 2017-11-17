@@ -1,0 +1,11 @@
+The Microsoft JDBC Driver for SQL Server has 2 compile time dependencies:
+* `azure-keyvault` : Azure Key Vault Provider for Always Encrypted feature (optional).
+* `adal4j` : Azure ActiveDirectory Library for Java for Azure Active Directory Authentication feature (optional).
+
+Those 2 dependencies are not required at run time if users do not use Azure Key Vault or Azure Active Directory Authentication. However, if users want to use those features, they need to download the dependencies and include them into their classpath.
+
+# Steps to download dependencies with Apache Maven:
+1. Download and install [Apache Maven](https://maven.apache.org/)
+2. Download the Microsoft JDBC Driver for SQL Server from [GitHub](https://github.com/Microsoft/mssql-jdbc), there is a file called pom.xml in the root directory. It contains all the dependency definitions
+3. In pom.xml file, all dependencies are listed in `<dependencies>...</dependencies>` block. Comment out all test dependencies and keep `azure-keyvault` and `adal4j` intact. In this case, it will download both `azure-keyvault` and `adal4j` and their dependencies as well.
+4. Open Termial/CMD and `cd` to the directory that contains pom.xml, run command `<maven_installation_path>/bin/mvn dependency:copy-dependencies`. It will download all the dependencies into `target/dependency` folder. Now, you have all the dependencies you need to use Azure Key Vault and Azure Active Directory Authentication feature
