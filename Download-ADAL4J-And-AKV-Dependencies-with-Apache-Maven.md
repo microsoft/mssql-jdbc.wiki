@@ -1,6 +1,6 @@
 The Microsoft JDBC Driver for SQL Server has 2 compile time dependencies:
-* `azure-keyvault` : Azure Key Vault Provider for Always Encrypted feature (optional).
-* `adal4j` : Azure ActiveDirectory Library for Java for Azure Active Directory Authentication feature (optional).
+* `azure-keyvault` : Azure Key Vault Provider for Always Encrypted Azure Key Vault feature (optional).
+* `adal4j` : Azure ActiveDirectory Library for Java for Azure Active Directory Authentication feature and Azure Key Vault feature (optional).
 
 Those 2 dependencies are not required at run time if users do not use Azure Key Vault or Azure Active Directory Authentication. However, if users want to use those features, they need to download the dependencies and include them into their classpath.
 
