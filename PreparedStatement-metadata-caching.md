@@ -98,3 +98,21 @@ exec sp_execute 1,1,N'hello',3
 exec sp_execute 1,1,N'hello',3
 exec sp_execute 1,1,N'hello',3
 ```
+
+Prepared Statement Metadata caching is disabled by default. In order to enable it, you will need to call the following method on the connection object with the desired cache size (any value bigger than 0):
+```
+setStatementPoolingCacheSize(int value)
+```
+For example:
+```
+connection.setStatementPoolingCacheSize(10)
+```
+
+List of the newly added APIs introduced with this feature are the following:
+
+|Method|Description|
+|:------:|:----------|
+|int getStatementPoolingCacheSize()|Returns the size of the prepared statement cache for this connection. A value less than 1 means no cache.
+|int getStatementHandleCacheEntryCount()|Returns the current number of pooled prepared statement handles.
+|boolean isStatementPoolingEnabled()|Whether statement pooling is enabled or not for this connection.
+|setStatementPoolingCacheSize(int value)|Specifies the size of the prepared statement cache for this connection. A value less than 1 means no cache.
