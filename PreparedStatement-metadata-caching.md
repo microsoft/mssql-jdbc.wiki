@@ -99,7 +99,7 @@ exec sp_execute 1,1,N'hello',3
 exec sp_execute 1,1,N'hello',3
 ```
 
-Prepared Statement Metadata caching is disabled by default. In order to enable it, you will need to call the following method on the connection object with the desired cache size (any value bigger than 0):
+Prepared Statement Metadata caching is **disabled **by default. In order to enable it, you will need to call the following method on the connection object with the desired cache size (any value bigger than 0):
 ```
 setStatementPoolingCacheSize(int value)
 ```
