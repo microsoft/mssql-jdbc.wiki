@@ -52,7 +52,7 @@ SQLServerConnection.setEnablePrepareOnFirstPreparedStatementCall(boolean value)
 Summary of Connection Properties governing this feature:
 
 |Connection Property|Default|Description|
-|:------|:-------:|:----------|
+|:-----|:-------:|:-----------|
 |serverPreparedStatementDiscardThreshold|10|Controls how many outstanding prepared statement discard actions (sp_unprepare) can be outstanding per connection before a call to clean-up the outstanding handles on the server is executed.|
 |enablePrepareOnFirstPreparedStatementCall|false|If set to true, driver calls `sp_prepexec` for the first execution instead of calling `sp_executesql`|
 
