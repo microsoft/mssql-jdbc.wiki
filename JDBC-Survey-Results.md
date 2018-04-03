@@ -262,3 +262,48 @@ Average number: **8.17**
 * Improve SQLBlobStream and PLPInputStream documentation. I'm having a lot of trouble streaming large data from SQL Server, always getting OutOfMemory exceptions and GC overhead.
 * Rewrite the driver using XNIO.
 
+***
+# JDBC Driver for SQL Server - Sentiment Survey (Feb - March 2018)
+
+Results from the survey published on February 1, 2018 and closed on March 31, 2018.
+
+Number of Respondents: **18**
+
+### How likely are you to recommend the JDBC Driver for SQL Server to a friend or colleague?
+Average number: **7**
+
+### What do we do well?
+* Quick feedback on bugs and questions
+* GitHub development. 
+* Open source is a very nice option.
+* Support for high availability 
+* MIT-License, Up-to-date with jre9
+* Great license, Open Source, GitHub
+* Release frequency, release documentation, issue management
+
+### What changes would you like to see to consider giving us a higher rating?
+* More relevant error messages, particularly from Bulk Copy features.
+* Mapping of date and time fields in Bulk Copy is unreliable.
+* Make a better code. For example, when you create a TimeoutTimer (mssql-jdbc-TimeoutTimer) you never shutdown the scheduler. So, for example, every time you stop the tomcat, you get an exception!
+* More Performance, Other Drivers handles Query faster.
+* Better compatibility with old JTDS. We have a few products that break when trying to switch to this.
+* Like to see some perf results. Not fully OSGI compilant but still happy to see OSGI headers. 
+* Old versions would be nice.
+* I would love to be able to enter SQL server issues the same way as it is possible with the JDBC driver. Basically there is zero feedback about SQL server issues. E.g. SQL server 2017 has performance problems in certain scenarios. We entered a bug, but there is zero information about the progress or if the bug is actually worked on.
+
+### What are the most important features you would like to see implemented in the driver?
+* Java 10 is nearly here but the driver is not yet Java 9 compatible. This blocks lots of our apps migration to Java 9 :(
+* AKV
+* Clustering
+* Improved performance - especially with PreparedStatements
+* New feature? None. As mentioned earlier, more relevant error messages in exceptions. For example, tell me the row and column number at which a conversion error occurred during a Bulk Copy.
+
+### What version of Java do you use in Production?
+* Java 7 Users: 1
+* Java 8 Users: 15
+* Java 9 Users: 1
+
+### What operating system do you primarily use in Production?
+* Windows Users: 8
+* CentOS/RedHat/Ubuntu Users: 8
+* Debian User: 1
