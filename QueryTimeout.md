@@ -2,7 +2,7 @@ As of 6.1.1, the Microsoft JDBC Driver for SQL Server supports setting the query
 
 ```java
 String conURL = "jdbc:sqlserver://localhost;userName=sa;password=PASSW0RD;database=master;queryTimeout=5";
-SQLServerConnection con = (SQLServerStatement) DriverManager.getConnection(conURL);
+Connection con = DriverManager.getConnection(conURL);
 ```
 
 Another way to set the default queryTimeout is using a SQLServerDataSource object.
@@ -15,15 +15,15 @@ ds.setServerName("localhost");
 ds.setPortNumber(1433);   
 ds.setDatabaseName("master");
 ds.setQueryTimeout(5);
-SQLServerConnection con = (SQLServerConnection) ds.getConnection();
+Connection con = ds.getConnection();
 ```
 
-After either of the above methods, all SQLServerStatement objects created using the connection con will be assigned a default queryTimeout of 5 seconds.
+After either of the above methods, all Statement objects created using the connection con will be assigned a default queryTimeout of 5 seconds.
 
-If needed, this default queryTimeout can be overridden. Below is an example of changing the queryTimeout property on a SQLServerStatement from the default 5, which was set above, to the value 2.
+If needed, this default queryTimeout can be overridden. Below is an example of changing the queryTimeout property on a Statement from the default 5, which was set above, to the value 2.
 
 ```java
-SQLServerStatement stmt = (SQLServerStatement) con.prepareStatement("SELECT * FROM table1");
+Statement stmt = con.prepareStatement("SELECT * FROM table1");
 stmt.setQueryTimeout(2);
 ```
 
