@@ -23,7 +23,7 @@ After either of the above methods, all Statement objects created using the conne
 If needed, this default queryTimeout can be overridden. Below is an example of changing the queryTimeout property on a Statement from the default 5, which was set above, to the value 2.
 
 ```java
-Statement stmt = con.prepareStatement("SELECT * FROM table1");
+PreparedStatement stmt = con.prepareStatement("SELECT * FROM table1");
 stmt.setQueryTimeout(2);
 ```
 
