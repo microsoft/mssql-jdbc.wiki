@@ -1,6 +1,6 @@
-Using Bulk Copy API for batch insert operations is supported starting from JDBC driver preview release 6.5.4. This feature allows the users to utilize Bulk Copy API underneath when executing batch insert operations against Azure Data Warehouses, and improves the performance significantly. This feature aims to achieve the performance improvement while inserting the same data as it would have with regular batch insert operation, by parsing the user's SQL Query and leveraging the Bulk Copy API in lieu of the usual batch insert operation. This page shows various ways to enable batch insert using Bulk Copy API, as well as its limitations.
+Using Bulk Copy API for batch insert operation is supported starting from JDBC driver preview release 6.5.4. This feature allows the users to utilize Bulk Copy API underneath when executing batch insert operations against Azure Data Warehouses, which improves the performance significantly. This feature aims to achieve the performance improvement while inserting the same data as the driver would have with regular batch insert operation, by parsing the user's SQL Query and leveraging the Bulk Copy API in lieu of the usual batch insert operation. This page shows various ways to enable the Bulk Copy API for batch insert feature, as well as its limitations.
 
-This feature is applicable to only PreparedStatement and CallableStatement's executeBatch & executeLargeBatch APIs.
+This feature is only applicable to PreparedStatement and CallableStatement's executeBatch & executeLargeBatch APIs.
 
 ## Prerequisites
 There are two prerequisites to enable Bulk Copy API for batch insert.
