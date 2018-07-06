@@ -1,4 +1,4 @@
-Using Bulk Copy API for batch insert operation is supported starting from JDBC driver preview release 6.5.4. This feature allows the users to utilize Bulk Copy API underneath when executing batch insert operations against Azure Data Warehouses, which improves the performance significantly. This feature aims to achieve the performance improvement while inserting the same data as the driver would have with regular batch insert operation, by parsing the user's SQL Query and leveraging the Bulk Copy API in lieu of the usual batch insert operation. This page shows various ways to enable the Bulk Copy API for batch insert feature, as well as its limitations.
+Using Bulk Copy API for batch insert operation is supported starting from JDBC driver preview release 6.5.4. This feature allows the users to utilize Bulk Copy API underneath when executing batch insert operations against Azure Data Warehouses, which improves the performance significantly. This feature aims to achieve the performance improvement while inserting the same data as the driver would have with regular batch insert operation, by parsing the user's SQL Query and leveraging the Bulk Copy API in lieu of the usual batch insert operation. This page shows various ways to enable the Bulk Copy API for batch insert feature, as well as its limitations. This page contains a small sample code at the end that demonstrates a usage and the performance increase as well.
 
 This feature is only applicable to PreparedStatement and CallableStatement's executeBatch & executeLargeBatch APIs.
 
@@ -41,3 +41,72 @@ There are currently these limitations that apply to this feature.
 3. Insert queries that are followed by the OPTION clause or joined with other queries that are not part of the INSERT query are not supported.
 
 If the query fails due to non-SQL server related errors, the driver will log the error message and fallback to the original logic for batch insert.
+
+## Example
+
+Below is an example code that demonstrates the use case for a batch insert operation against Azure DW of a thousand rows, for both (regular vs Bulk Copy API) scenarios.
+
+```java
+      public static void main(String[] args) throws Exception
+      {
+          Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+          String tableName = "batchTest";
+          String tableNameBulkCopyAPI = "batchTestBulk";
+          
+          try (Connection con = DriverManager.getConnection(azureDWconnectionUrl); // connects to an Azure Data Warehouse.
+                  Statement stmt = con.createStatement();
+                  PreparedStatement pstmt = con.prepareStatement("insert into " + tableName + " values (?, ?)");) { 
+              
+              String dropSql = "if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + tableName + "]') and OBJECTPROPERTY(id, N'IsUserTable') = 1) DROP TABLE [" + tableName + "]";
+              stmt.execute(dropSql);
+              
+              String createSql = "create table " + tableName + " (c1 int, c2 varchar(20))";
+              stmt.execute(createSql);
+              
+              System.out.println("Starting batch operation using regular batch insert operation.");
+              long start = System.currentTimeMillis();
+              for (int i = 0; i < 1000; i++) {
+                  pstmt.setInt(1, i);
+                  pstmt.setString(2, "test" + i);
+                  pstmt.addBatch();
+              }
+              pstmt.executeBatch();
+              
+              long end = System.currentTimeMillis();
+              
+              System.out.println("Finished. Time taken : " + (end - start) + " milliseconds.");
+          }
+          
+          try (Connection con = DriverManager.getConnection(azureDWconnectionUrl + ";useBulkCopyForBatchInsert=true"); // connects to an Azure Data Warehouse, with useBulkCopyForBatchInsert connection property set to true.
+                  Statement stmt = con.createStatement();
+                  PreparedStatement pstmt = con.prepareStatement("insert into " + tableNameBulkCopyAPI + " values (?, ?)");) { 
+              
+              String dropSql = "if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + tableNameBulkCopyAPI + "]') and OBJECTPROPERTY(id, N'IsUserTable') = 1) DROP TABLE [" + tableNameBulkCopyAPI + "]";
+              stmt.execute(dropSql);
+              
+              String createSql = "create table " + tableNameBulkCopyAPI + " (c1 int, c2 varchar(20))";
+              stmt.execute(createSql);
+              
+              System.out.println("Starting batch operation using Bulk Copy API.");
+              long start = System.currentTimeMillis();
+              for (int i = 0; i < 1000; i++) {
+                  pstmt.setInt(1, i);
+                  pstmt.setString(2, "test" + i);
+                  pstmt.addBatch();
+              }
+              pstmt.executeBatch();
+              
+              long end = System.currentTimeMillis();
+              
+              System.out.println("Finished. Time taken : " + (end - start) + " milliseconds.");
+          }
+      }
+```
+
+Result:
+```
+Starting batch operation using regular batch insert operation.
+Finished. Time taken : 104132 milliseconds.
+Starting batch operation using Bulk Copy API.
+Finished. Time taken : 1058 milliseconds.
+```
