@@ -1,0 +1,1 @@
+Information has been moved to: [Constructors for SQLServerColumnEncryptionAzureKeyVaultProvider](https://github.com/Microsoft/mssql-jdbc/wiki/Constructors-for-SQLServerColumnEncryptionAzureKeyVaultProvider)
