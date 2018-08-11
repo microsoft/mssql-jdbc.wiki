@@ -22,7 +22,7 @@ exec sp_unprepare 2
 ...
 ```
 
-After version 6.1.6-preview and merging pr [#166](https://github.com/Microsoft/mssql-jdbc/issues/166), driver is batching unprepare queries up to the threshold `ServerPreparedStatementDiscardThreshold` which has default value of 10.
+After version 6.1.6-preview based on solutions proposed in [#166](https://github.com/Microsoft/mssql-jdbc/issues/166), driver is batching unprepare queries up to the threshold `ServerPreparedStatementDiscardThreshold` which has default value of 10.
 
 **Note:** Users can change the default value with the following method:
 
