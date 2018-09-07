@@ -19,6 +19,7 @@ Get-ChildItem -path cert:\CurrentUser\My > certificate.txt
 keytool -importkeystore -srckeystore cert.pfx -srcstoretype pkcs12 -destkeystore clientcert.jks -deststoretype JKS -srcstorepass password -deststorepass password
 keytool -list -v -keystore clientcert.jks -storepass "password" > JavaKeyStoreBase.txt
 Get-Content .\JavaKeyStoreBase.txt | Set-Content -Encoding utf8 JavaKeyStore.txt
+Remove-Item –path .\JavaKeyStoreBase.txt
 ```
 4. Four files, namely cert.pfx, certificate.txt, clientcert.jks, and JavaKeyStore.txt should have been created inside AE_Certificates folder.
 5. Copy those four files over to <your_cloned_branch_folder_directory>/target/test-classes/. (the target folder should be created when you compile the project. The target folder is on the same level as the src folder)
