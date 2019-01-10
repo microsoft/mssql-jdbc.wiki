@@ -29,4 +29,4 @@ stmt.setQueryTimeout(2);
 
 |Property|Type|Default|Description|
 |:------:|:--:|:-----:|:----------|
-|queryTimeout|Int|0|The number of seconds to wait before a timeout has occurred on a query. The default value is 0, which means infinite timeout.|
+|queryTimeout|Int|0|The number of seconds to wait before a timeout has occurred on a query. The default value is 0, which means infinite timeout. **NOTE:** Query Timeout is only applicable to the query execution part for the requests made to the server. This must not be confused with ResultSet data buffering. No timer is applied when ResultSet data is streamed from the server.|
