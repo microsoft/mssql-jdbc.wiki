@@ -40,7 +40,7 @@ There are currently these limitations that apply to this feature.
 2. Insert queries that contain INSERT-SELECT expressions (e.g. INSERT INTO TABLE **SELECT * FROM TABLE2**) are not supported.
 3. Insert queries that contain multiple VALUE expressions (e.g. INSERT INTO TABLE VALUES **(1, 2) (3, 4)**) are not supported.
 4. Insert queries that are followed by the OPTION clause, joined with multiple tables, or followed by another query are not supported.
-5. Due to the limitations of Bulk Copy API, DATETIME, SMALLDATETIME, GEOMETRY and GEOGRAPHY data types are not supported for this feature.
+5. Due to the limitations of Bulk Copy API, MONEY, SMALLMONEY, DATE, DATETIME, DATETIMEOFFSET, SMALLDATETIME, TIME, GEOMETRY, and GEOGRAPHY data types, are currently not supported for this feature.
 
 If the query fails due to non-SQL server related errors, the driver will log the error message and fallback to the original logic for batch insert.
 
