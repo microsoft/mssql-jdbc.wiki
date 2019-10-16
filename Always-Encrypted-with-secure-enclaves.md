@@ -4,10 +4,10 @@ To use Always Encrypted with secure enclaves, specify the connection string prop
 * enclaveAttestationUrl - the URL for attesting the server-side enclave
 * enclaveAttestionProtocol - the enclave attestation protocol (currently only "HGS" is supported)
 
-Note the SQL Server instance must support and be configured to enable Always Encrypted with secure enclaves, otherwise an error will be thrown with the error message:
+Note the SQL Server instance must support and be configured to enable Always Encrypted with secure enclaves, otherwise an error will be thrown:
 
-"The SQL Server instance does not support enclave based computations."
+`The SQL Server instance does not support enclave based computations.`
 
-Please see [Configure Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-enclaves?view=sql-server-ver15) for description on how to configure Always Encrypted with secure enclaves. 
+Please see [Configure Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-enclaves?view=sql-server-ver15) for a description on how to configure Always Encrypted with secure enclaves. 
 
-In addition, please see [Tutorial: Getting started with Always Encrypted with secure enclaves using SSMS](https://docs.microsoft.com/en-us/sql/relational-databases/security/tutorial-getting-started-with-always-encrypted-enclaves?view=sql-server-ver15) for a tutorial to get started with secure enclaves using SSMS.
+For a tutorial on how to get started with secure enclaves using SSMS, please see [Tutorial: Getting started with Always Encrypted with secure enclaves using SSMS](https://docs.microsoft.com/en-us/sql/relational-databases/security/tutorial-getting-started-with-always-encrypted-enclaves?view=sql-server-ver15).
