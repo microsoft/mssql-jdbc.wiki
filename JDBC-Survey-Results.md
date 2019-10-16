@@ -1,3 +1,86 @@
+# JDBC Driver for SQL Server - Sentiment Survey
+
+Results from the survey published on Nov 30, 2018 and closed on Oct 16, 2019.
+
+Number of Respondents: **30**
+
+*All questions below allowed multiple answers. As a result, %s in results below do not always total 100%.* 
+### How likely are you to recommend the JDBC Driver for SQL Server to a friend or colleague?
+Average number: **8**
+### If you rated us less than 10, what changes would you like to see to consider giving us a higher rating?
+Answer | 
+--|
+The driver does not have the functionality exposed by the respective .NET driver especially in the SQL  BulkLogged API.
+Performance.
+A module-info file in the root to build distributables.
+Focus on stability and performance against Azure SQL server.
+Include documentation on how to configure the driver in Spring-boot applications.
+Fixing known bugs and regressions.
+Struggles using the driver with jlink/JAVA module system.
+JDBC API should be extended to include more modern features. If JDBC API is rigid then SQL Server specific functionalities should be added.
+
+### What do we do well?
+Answer | 
+--|
+The driver works fine and message are clear.
+Responsive to issues, questions and PRs.
+You open sourced jdbc driver (kudos for that) and development is pretty fast.
+Updates and Development.
+Timeliness of updates and fixes.
+You released this opensource and on maven, good job.
+The general cases works well.
+Driver works very well, is frequently updated and support OSGi out-of-the-box.
+
+### What are the most important features you would like to see implemented in the driver?
+Answer 
+--|
+SQL  BulkLogged API.
+Event interface for the purpose of statistics gathering.
+Enhance support getting result sets from stored procedures lacking SET NOCOUNT ON.
+JPMS Support.
+Bulk copy support for Spatial data types.
+Native connection pooling.
+Implement Connection.getNextValueFor("SEQ_NAME").
+
+
+### What version(s) of Java do your applications use?
+Answer Choice|Results
+--|---------
+Java 8 | 43.34%
+Java 11 | 26.67% 
+Java 12 | 3.34% 
+Java 10 | 3.34%
+Java 9 | 3.34%
+Java 6 | 3.34%
+
+### What operating system do you primarily use in Development?
+Answer Choice|Results
+--|---------
+Windows |63.34%
+RedHat | 13.34%
+Ubuntu | 3.34% 
+MacOS | 3.34%
+
+### What operating system do you primarily use in Production?
+Answer Choice|Results
+--|---------
+Windows |53.34%
+RedHat | 20%
+Ubuntu | 6.67% 
+Alpine Linux Docker | 3.34%
+
+### What version of SQL Server does your Java application connect to?
+Answer Choice|Results
+--|---------
+SQL Server 2017 | 40%
+SQL Server 2016 | 36.67%
+SQL Server 2012 | 30%
+SQL Server 2014 | 20%
+SQL Server 2008R2 | 16.67% 
+Azure SQL Database | 13.34%
+SQL Server 2008 or older | 10%
+
+***
 # JDBC Driver for SQL Server - Pulse Survey
 
 Results from the survey published on Feb 23, 2017 and closed on March 14, 2017.
