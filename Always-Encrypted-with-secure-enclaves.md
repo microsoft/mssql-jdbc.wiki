@@ -1,6 +1,9 @@
-[Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-enclaves?view=sql-server-ver15) is a SQL Server 2019 (15.x) feature that extends the existing Always Encrypted feature to enable richer functionality on sensitive data while keeping the data confidential. As of the [8.1.0 release](https://github.com/microsoft/mssql-jdbc/releases/tag/v8.1.0), the Microsoft JDBC Driver for SQL Server adds support for Always Encrypted with secure enclaves.
+[Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-enclaves?view=sql-server-ver15) is a SQL Server 2019 (15.x) feature that extends the existing [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine?view=sql-server-ver15) feature to enable richer functionality on sensitive data while keeping the data confidential. As of the [8.1.0 release](https://github.com/microsoft/mssql-jdbc/releases/tag/v8.1.0), the Microsoft JDBC Driver for SQL Server adds support for Always Encrypted with secure enclaves.
 
-To use Always Encrypted with secure enclaves, specify the connection string properties:
+To use Always Encrypted with secure enclaves, Always Encrypted must be enabled by setting the column encryption setting connection string property:
+* columnEncryptionSetting=Enabled
+
+Then add the following the connection string properties for Always Encrypted with secure enclaves:
 * enclaveAttestationUrl - the URL for attesting the server-side enclave
 * enclaveAttestationProtocol - the enclave attestation protocol (currently only "HGS" is supported)
 
@@ -44,6 +47,40 @@ FROM [dbo].[Employees]
 WHERE SSN LIKE @SSNPattern
     AND [Salary] >= @MinSalary;
 GO;
+```
+
+The following is a simple sample java program that uses the Microsoft JDBC Driver for SQL Server to connect to a SQL Server that supports enclaves.
+
+```
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.math.BigDecimal;
+
+public class AEwithEnclaves {
+    public static void main(String[] args) {
+
+        // Create a variable for the connection string.
+        String connectionUrl = "jdbc:sqlserver://<server>:<port>;databaseName=ContosoHR;user=<user>;password=<password>;columnEncryptionSetting=enabled;enclaveAttestationUrl=<enclaveAttestationUrl>;enclaveAttestationProtocol=HGS";
+
+        try (Connection con = DriverManager.getConnection(connectionUrl); Statement stmt = con.createStatement();) {
+           PreparedStatement = con.prepareStatement("SELECT Salary FROM Employees WHERE Employees.Salary > ?");
+           ((SQLServerPreparedStatement)pstmt).setMoney(1, new BigDecimal(0), true);
+           ResultSet rs = stmt.executeQuery();
+
+            // Iterate through the data in the result set and display it.
+            while (rs.next()) {
+              System.out.println("Salary: " + rs.getString("Salary"));
+            }
+        }
+        // Handle any errors that may have occurred.
+        catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
 ```
 
 For more description on how to configure Always Encrypted with secure enclaves please see [Configure Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-enclaves?view=sql-server-ver15). 
