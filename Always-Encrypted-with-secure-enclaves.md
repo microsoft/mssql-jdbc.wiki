@@ -86,3 +86,6 @@ public class AEwithEnclaves {
 For more description on how to configure Always Encrypted with secure enclaves please see [Configure Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-enclaves?view=sql-server-ver15). 
 
 To get started with secure enclaves using SSMS, please see [Tutorial: Getting started with Always Encrypted with secure enclaves using SSMS](https://docs.microsoft.com/en-us/sql/relational-databases/security/tutorial-getting-started-with-always-encrypted-enclaves?view=sql-server-ver15).
+
+### Note
+Current driver release only supports Always Encrypted with secure enclaves when using JDK 11 and later versions.
