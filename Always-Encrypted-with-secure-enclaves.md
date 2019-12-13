@@ -87,5 +87,5 @@ For more description on how to configure Always Encrypted with secure enclaves p
 
 To get started with secure enclaves using SSMS, please see [Tutorial: Getting started with Always Encrypted with secure enclaves using SSMS](https://docs.microsoft.com/en-us/sql/relational-databases/security/tutorial-getting-started-with-always-encrypted-enclaves?view=sql-server-ver15).
 
-### Note
-Current driver release only supports Always Encrypted with secure enclaves when using JDK 11 and later versions.
+### Known Issues
+Since Always Encrypted with secure enclaves uses the RSASSA-PSS Signature Algorithm which is only available in JDK 11 and later versions, the current driver release does not support this feature when using JDK 8.
