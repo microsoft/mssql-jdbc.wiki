@@ -66,7 +66,7 @@ public class AEwithEnclaves {
         String connectionUrl = "jdbc:sqlserver://<server>:<port>;databaseName=ContosoHR;user=<user>;password=<password>;columnEncryptionSetting=enabled;enclaveAttestationUrl=<enclaveAttestationUrl>;enclaveAttestationProtocol=HGS";
 
         try (Connection con = DriverManager.getConnection(connectionUrl); Statement stmt = con.createStatement();) {
-           PreparedStatement = con.prepareStatement("SELECT Salary FROM Employees WHERE Employees.Salary > ?");
+           PreparedStatement pstmt = con.prepareStatement("SELECT Salary FROM Employees WHERE Employees.Salary > ?");
            ((SQLServerPreparedStatement)pstmt).setMoney(1, new BigDecimal(0), true);
            ResultSet rs = stmt.executeQuery();
 
