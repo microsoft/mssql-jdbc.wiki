@@ -86,4 +86,4 @@ Note that the code above requires the mssql-jdbc_auth-\<version>-\<arch>.dll. Th
 To get started with secure enclaves using SSMS, please see [Tutorial: Getting started with Always Encrypted with secure enclaves using SSMS](https://docs.microsoft.com/en-us/sql/relational-databases/security/tutorial-getting-started-with-always-encrypted-enclaves?view=sql-server-ver15).
 
 ### Known Issues
-Since Always Encrypted with secure enclaves uses the RSASSA-PSS Signature Algorithm which is only available in JDK 11 and later versions, the current driver release does not support this feature when using JDK 8.
+Always Encrypted with secure enclaves uses the RSASSA-PSS signature algorithm, which is only available in JDK 11 and later versions. JDK-8 users must either load a security provider capable of handling the RSASSA-PSS signature algorithm or include the BouncyCastle Provider optional dependency.
