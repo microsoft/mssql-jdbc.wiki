@@ -40,13 +40,10 @@ In addition, operations on encrypted columns, including pattern matching (the **
 
 e.g. A rich query such as the following would not be possible without secure enclaves as it would require server-side decryption of the encrypted columns **SSN** and **Salary**:
 ```
-DECLARE @SSNPattern [char](11) = '%1111%'
-DECLARE @MinSalary [money] = 1000
-SELECT *
-FROM [dbo].[Employees]
-WHERE SSN LIKE @SSNPattern
-    AND [Salary] >= @MinSalary;
-GO;
+DECLARE @SSNPattern [char](11) = '%1111%';
+DECLARE @MinSalary [money] = 1000;
+SELECT * FROM [dbo].[Employees]
+WHERE SSN LIKE @SSNPattern AND [Salary] >= @MinSalary;
 ```
 
 The following is a simple sample java program that uses the Microsoft JDBC Driver for SQL Server to connect to a SQL Server that supports enclaves.
@@ -54,32 +51,35 @@ The following is a simple sample java program that uses the Microsoft JDBC Drive
 ```
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
+
+import com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement;
+
 import java.math.BigDecimal;
 
-public class AEwithEnclaves {
-    public static void main(String[] args) {
+public class testEnclaves {
+	public static void main(String[] args) {
 
-        // Create a variable for the connection string.
-        String connectionUrl = "jdbc:sqlserver://<server>:<port>;databaseName=ContosoHR;user=<user>;password=<password>;columnEncryptionSetting=enabled;enclaveAttestationUrl=<enclaveAttestationUrl>;enclaveAttestationProtocol=HGS";
+		// Create a variable for the connection string.
+		String connectionUrl = "jdbc:sqlserver://<server>:<port>;databaseName=ContosoHR;user=<user>;password=<password>;columnEncryptionSetting=enabled;enclaveAttestationUrl=<enclaveAttestationUrl>;enclaveAttestationProtocol=HGS";
 
-        try (Connection con = DriverManager.getConnection(connectionUrl); Statement stmt = con.createStatement();) {
-           PreparedStatement pstmt = con.prepareStatement("SELECT Salary FROM Employees WHERE Employees.Salary > ?");
-           ((SQLServerPreparedStatement)pstmt).setMoney(1, new BigDecimal(0), true);
-           ResultSet rs = stmt.executeQuery();
-
-            // Iterate through the data in the result set and display it.
-            while (rs.next()) {
-              System.out.println("Salary: " + rs.getString("Salary"));
-            }
-        }
-        // Handle any errors that may have occurred.
-        catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
+		try (Connection con = DriverManager.getConnection(connectionUrl);
+				PreparedStatement pstmt = con
+						.prepareStatement("SELECT Salary FROM Employees WHERE Employees.Salary > ?")) {
+			((SQLServerPreparedStatement) pstmt).setMoney(1, new BigDecimal(0), true);
+			ResultSet rs = pstmt.executeQuery();
+			// Iterate through the data in the result set and display it.
+			while (rs.next()) {
+				System.out.println("Salary: " + rs.getString("Salary"));
+			}
+		}
+		// Handle any errors that may have occurred.
+		catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
 }
 ```
 
