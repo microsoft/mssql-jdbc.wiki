@@ -83,7 +83,7 @@ public class testEnclaves {
 }
 ```
 
-For more description on how to configure Always Encrypted with secure enclaves please see [Configure Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-enclaves?view=sql-server-ver15). 
+Note that the code above requires the mssql-jdbc_auth-<version>-<arch>.dll. The dll can be provided to the JVM via `-Djava.library.path`. For more description on how to configure Always Encrypted with secure enclaves please see [Configure Always Encrypted with secure enclaves](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-enclaves?view=sql-server-ver15). 
 
 To get started with secure enclaves using SSMS, please see [Tutorial: Getting started with Always Encrypted with secure enclaves using SSMS](https://docs.microsoft.com/en-us/sql/relational-databases/security/tutorial-getting-started-with-always-encrypted-enclaves?view=sql-server-ver15).
 
