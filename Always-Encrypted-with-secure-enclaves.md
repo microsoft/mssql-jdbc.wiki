@@ -65,9 +65,7 @@ public class testEnclaves {
 		// Create a variable for the connection string.
 		String connectionUrl = "jdbc:sqlserver://<server>:<port>;databaseName=ContosoHR;user=<user>;password=<password>;columnEncryptionSetting=enabled;enclaveAttestationUrl=<enclaveAttestationUrl>;enclaveAttestationProtocol=HGS";
 
-		try (Connection con = DriverManager.getConnection(connectionUrl);
-				PreparedStatement pstmt = con
-						.prepareStatement("SELECT Salary FROM Employees WHERE Employees.Salary > ?")) {
+		try (Connection con = DriverManager.getConnection(connectionUrl);PreparedStatement pstmt = con.prepareStatement("SELECT Salary FROM Employees WHERE Employees.Salary > ?")) {
 			((SQLServerPreparedStatement) pstmt).setMoney(1, new BigDecimal(0), true);
 			ResultSet rs = pstmt.executeQuery();
 			// Iterate through the data in the result set and display it.
