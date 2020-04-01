@@ -30,14 +30,3 @@ public SQLServerColumnEncryptionAzureKeyVaultProvider(
 ```
 
 The first constructor that uses `ExecutorService` has only been added for backwards compatibility and has been marked `@deprecated`. It is scheduled to be removed in next Stable release. Customers using the first constructor can now switch to the new constructor without any change in implementation by removing the second parameter for `ExecutorService`.
-
-### JDBC Driver **v8.3.0** and above
-
-Starting with JDBC Driver **v8.3.0**, the driver introduced 2 new constructors to construct `SQLServerColumnEncryptionAzureKeyVaultProvider` with only `clientID`, or without any credentials information at all. This is to support registering providers to AKV using Managed Identity authentication.
-
-```java
-//Supported by v8.3.0 and above
-public SQLServerColumnEncryptionAzureKeyVaultProvider(String clientId) throws SQLServerException;
-
-public SQLServerColumnEncryptionAzureKeyVaultProvider() throws SQLServerException;
-```
