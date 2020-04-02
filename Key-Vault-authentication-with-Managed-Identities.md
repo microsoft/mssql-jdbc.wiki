@@ -25,4 +25,4 @@ The following examples show how the connection properties are used in a connecti
 "jdbc:sqlserver://<server>:<port>;columnEncryptionSetting=Enabled;keyStoreAuthentication=keyStoreSecret;keyStorePrincipalId=<clientId>;keyStoreSecret=<clientSecret>"
 ```
 
-Note: Previous connection properties keyVaultProviderClientId and keyVaultProviderClientKey is deprecated and will be removed in a future release.
+Note: Previously connection properties `keyVaultProviderClientId1 and `keyVaultProviderClientKey` are deprecated and will be removed in a future release.
