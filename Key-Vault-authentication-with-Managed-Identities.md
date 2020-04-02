@@ -4,25 +4,26 @@ Azure Key Vault is a convenient option to store and manage column master keys fo
 
 For JDBC Driver 8.3.0 and later, the driver introduced the following connection properties:
 
-| ConnectionProperty     || Values||
-| -----------------------|------------------------|------------------------|---------------------|
-| keyStoreAuthentication | KeyVaultClientSecret   |KeyVaultManagedIdentity |JavaKeyStorePassword |  
-| keyStorePrincipalId    | \<Azure AD Application Client ID\>    | \<Azure AD Application object ID\>(optional)| n/a |
-| keyStoreSecret         | \<Azure AD Application Client Secret\> |n/a|\<secret/password for the Java Key Store\> |
+| ConnectionProperty    || Values||
+| ---|---|---|----|
+| keyStoreAuthentication| KeyVaultClientSecret   |KeyVaultManagedIdentity |JavaKeyStorePassword |  
+| keyStorePrincipalId   | \<Azure AD Application Client ID\>    | \<Azure AD Application object ID\> (optional)| n/a |
+| keyStoreSecret        | \<Azure AD Application Client Secret\>|n/a|\<secret/password for the Java Key Store\> |
 
 The following examples show how the connection properties are used in a connection string.
 
-#### Use Managed Identity to authenticate to AKV:
+#### Use Managed Identity to authenticate to AKV
 ```
 "jdbc:sqlserver://<server>:<port>;columnEncryptionSetting=Enabled;keyStoreAuthentication=keyStoreManagedIdentity;"
 ```
-#### Use Managed Identity and the principal ID to authenticate to AKV:
+#### Use Managed Identity and the principal ID to authenticate to AKV
 ```
 "jdbc:sqlserver://<server>:<port>;columnEncryptionSetting=Enabled;keyStoreAuthentication=keyStoreManagedIdentity;keyStorePrincipal=<principalId>"
 ```
-#### Use clientId and clientSecret to authentication to AKV:
+#### Use clientId and clientSecret to authentication to AKV
 ```
 "jdbc:sqlserver://<server>:<port>;columnEncryptionSetting=Enabled;keyStoreAuthentication=keyStoreSecret;keyStorePrincipalId=<clientId>;keyStoreSecret=<clientSecret>"
 ```
+Users are encouraged to use these connection properties to specify the type of authentication used for the Key Stores instead of using the `SQLServerColumnEncryptionAzureKeyVaultProvider` interface as this will be deprecated in a future release.
 
-Note: Previously connection properties `keyVaultProviderClientId1 and `keyVaultProviderClientKey` are deprecated and will be removed in a future release.
+Note: Previously added connection properties `keyVaultProviderClientId1 and `keyVaultProviderClientKey` are deprecated and replaced by the connection properties described above and will be removed in a future release.
