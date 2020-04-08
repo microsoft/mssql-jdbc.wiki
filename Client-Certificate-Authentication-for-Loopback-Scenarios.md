@@ -1,0 +1,15 @@
+A new stored procedure called sp_execute_external_script (SPEES) was added in SQL Server 2016. This stored procedure allows SQL Server to launch and execute an external script outside of the SQL Server, as part of an extensibility effort. With it came the support for R and Python scripts, both of which has libraries that can use a JDBC driver to connect to the SQL Server. While SQL Servers on Windows box can use Windows Integrated Authentication to authenticate these loopback connections with the same credentials as the user who started the query, Linux SQL Server cannot do the same. Therefore, the user needs to use a certificate and a key to be provided to SQL Server for Client Certificate Authentication. This wiki page will explain the process.
+
+The JDBC driver adds three connection properties for this feature:
+
+clientCertificate – specifies the certificate to be used for authentication. The JDBC driver will support PFX, PEM, DER and CER file extensions.
+• clientCertificate=<file_location> 
+The driver uses a certificate file. For certificates in PEM, DER and CER formats clientKey attribute is required. File location can be either relative or absolute.
+ 
+clientKey – specifies a file location of the private key for PEM, DER and CER certificates specified by the clientCertificate attribute.
+• clientKey=<file_location>
+Specifies location of the private key file. In case if private key file is password protected then password keyword is required. File location can be either relative or absolute.
+
+clientKeyPassword – optional password string provided to access the clientKey file’s private key.
+
+Note that this feature is only officially supported for loopback authentication scenarios, against Linux SQL Server 2019 and up.
