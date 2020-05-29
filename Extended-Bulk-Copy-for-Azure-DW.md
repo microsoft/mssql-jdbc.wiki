@@ -1,4 +1,4 @@
-Preview version v8.3.1 adds a new connection property `sendTemporalDataTypesAsStringForBulkCopy`.
+Preview version v8.3.1 adds a new connection property, `sendTemporalDataTypesAsStringForBulkCopy`. This boolean property is TRUE by default.
 
 This connection property, when set to FALSE, will send DATE, DATETIME, DATIMETIME2 DATETIMEOFFSET, SMALLDATETIME, and TIME datatypes (aka temporal datatypes) as their respective types instead of sending them as String.
 
