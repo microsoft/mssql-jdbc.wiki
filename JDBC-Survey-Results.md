@@ -1,5 +1,61 @@
 # JDBC Driver for SQL Server - Sentiment Survey
 
+Results from the survey published on Oct 30, 2019 and closed on Aug 4, 2020.
+
+Number of Respondents: **61**
+
+*All questions below allowed multiple answers. As a result, %s in results below do not always total 100%.* 
+### How likely are you to recommend the JDBC Driver for SQL Server to a friend or colleague?
+Average number: **7.02**
+
+### What are the most important features you would like to see implemented in the driver?
+Answer | Results
+--|---------
+Asynchronous JDBC or R2DBC. | 27.5%
+Remove extra metadata lookup when using CallableStatement with named parameters. | 21.25%
+Multi Factor Authentication. | 17.5%
+Channel binding (for extended protection and encrypted connections). | 11.25%
+Additional spatial data type support. | 8.75%
+GetGeneratedKeys support when using Identity and jdbc batch inserts. | 1.25%
+Azure Key Vault authentication with MSI | 1.25%
+
+
+### What version(s) of Java do your applications use?
+Answer Choice|Results
+--|---------
+Java 8 | 47.5%
+Java 11 | 33.75% 
+Java 13 | 10% 
+Java 7 | 5%
+Java 6 | 5%
+
+### What operating system do you primarily use?
+Answer Choice|Results
+--|---------
+Windows |37.7%
+Ubuntu | 21%
+RedHat | 12.3%
+Debian | 9.7%
+MacOS | 7.9%
+SUSE | 3.5%
+Other | 7.9%
+
+### What version of SQL Server does your Java application connect to?
+Answer Choice|Results
+--|---------
+SQL Server 2017 | 19.2%
+SQL Server 2016 | 15.2%
+SQL Server 2019 | 14.4%
+Azure SQL Database | 12%
+SQL Server 2012 | 11.2%
+SQL Server 2008R2 or older | 11.2%
+SQL Server 2014 | 9.6%
+Azure SQL Data Warehouse | 4%
+Azure SQL Managed Instance | 3.2%
+
+***
+# JDBC Driver for SQL Server - Sentiment Survey
+
 Results from the survey published on Nov 30, 2018 and closed on Oct 16, 2019.
 
 Number of Respondents: **30**
