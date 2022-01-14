@@ -17,7 +17,7 @@ In your Java installation, edit the file jre/lib/security/java.security to use `
 
 Pass in /dev/urandom as a JVM option like the following:
 
--Djava.security.egd=file:/dev/./urandom
+`-Djava.security.egd=file:/dev/./urandom`
 
 ## Improve Entropy
 
