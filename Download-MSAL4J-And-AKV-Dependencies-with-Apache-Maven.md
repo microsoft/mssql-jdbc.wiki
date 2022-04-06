@@ -10,3 +10,5 @@ Those 2 dependencies are not required at run time if users do not use Azure Key 
 3. In pom.xml file, all dependencies are listed in `<dependencies>...</dependencies>` block. Comment out all test dependencies and keep `azure-security-keyvault-keys` and `azure-identity` intact. In this case, it will download both `azure-security-keyvault-keys` and `azure-identity` and their dependencies as well.
 4. Open Termial/CMD and `cd` to the directory that contains pom.xml, run command `<maven_installation_path>/bin/mvn dependency:copy-dependencies`. It will download all the dependencies into `target/dependency` folder. Now, you have all the dependencies you need to use Azure Key Vault and Azure Active Directory Authentication feature.
 5. The pom.xml file will default to a profile targeting the latest version of JRE that we support. If you need to use older versions you can move the `<activation>...</activation>` block to the appropriate profile.
+
+Once the dependent libraries are downloaded, add them to the classpath of your user application.
