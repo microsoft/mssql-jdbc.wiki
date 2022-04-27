@@ -11,6 +11,7 @@ Intermittent connection failures are usually caused by environment/setup issues 
 
 For Azure DB we also recommend increasing the `loginTimeout` property value to 90 or 120 as higher timeouts are necessary due to network latency. 
 In addition, starting with version 9.4.0 there are also aopen connection retry options that might help as well as it will retry failed connections.
-Please see [Setting the connection properties](https://docs.microsoft.com/en-us/sql/connect/jdbc/setting-the-connection-properties?view=sql-server-ver15) for more info on how to set connection properties for the driver
+Please see [Setting the connection properties](https://docs.microsoft.com/en-us/sql/connect/jdbc/setting-the-connection-properties?view=sql-server-ver15) for more info on how to set connection properties for the driver.
+
 Finally, one could also enable traces from the driver to see if it gives any hints to what was happening at the point of failure. Please see [Tracing driver traces](https://docs.microsoft.com/en-us/sql/connect/jdbc/tracing-driver-operation?view=sql-server-ver15) for more info on how to enable driver traces.
 
