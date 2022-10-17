@@ -1,8 +1,6 @@
-Now that more Always Encrypted tests are showing up on GitHub, some users may be having trouble with running tests against the AE test suite, due to the necessary certificate files. This wiki explains in detail how to create the certificates.
+This wiki explains how to create the certificates that are necessary to run the Always Encrypted junit tests.
 
 ## How to generate the certificate files in Windows
-
-Basically, we are going to manually perform the steps from Appveyor.yml:
 
 1. Start Powershell
 2. Cd to Desktop (or anywhere that you would like to create a folder that holds the certificates).
@@ -23,12 +21,10 @@ Get-Content .\JavaKeyStoreBase.txt | Set-Content -Encoding utf8 JavaKeyStore.txt
 Remove-Item –path .\JavaKeyStoreBase.txt
 ```
 
-4. Four files, namely cert.pfx, certificate.txt, clientcert.jks, and JavaKeyStore.txt should have been created inside AE_Certificates folder.
+4. Four files: cert.pfx, certificate.txt, clientcert.jks, and JavaKeyStore.txt should have been created inside AE_Certificates folder.
 5. Copy those four files over to <your_cloned_branch_folder_directory>/target/test-classes/. (the target folder should be created when you compile the project. The target folder is on the same level as the src folder)
 
 ## How to generate the certificate files in Linux
-
-Basically, we are going to manually perform the steps from travis.yml:
 
 1. Start command line.
 2. Cd to Desktop (or anywhere that you would like to create a folder that holds the certificates).
@@ -42,5 +38,5 @@ openssl pkcs12 -export -in cacert.pem -inkey cakey.pem -out identity.p12 -passwo
 keytool -importkeystore -destkeystore clientcert.jks -deststorepass password -srckeystore identity.p12 -srcstoretype PKCS12 -srcstorepass password
 keytool -list -v -keystore clientcert.jks -storepass "password" > JavaKeyStore.txt
 ```
-4. Four files, namely cert.pfx, certificate.txt, clientcert.jks, and JavaKeyStore.txt should have been created inside AE_Certificates folder.
+4. Four files: cert.pfx, certificate.txt, clientcert.jks, and JavaKeyStore.txt should have been created inside AE_Certificates folder.
 5. Copy those four files over to <your_cloned_branch_folder_directory>/target/test-classes/. (the target folder should be created when you compile the project. The target folder is on the same level as the src folder)
