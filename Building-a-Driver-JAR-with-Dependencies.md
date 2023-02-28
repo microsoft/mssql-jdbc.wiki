@@ -1,4 +1,4 @@
-# Remove unwanted dependencies before building
+# Remove unwanted dependencies before building (Optional step)
 
 Dependencies are managed within the pom.xml file. The file is found at the root of the driver project. In the pom.xml file, look for the `<dependencies></dependencies>` tag pair. Within this tag pair are the driver's listed dependencies. Each dependency is denoted by a `<dependency></dependency>` tag pair. Remove unwanted dependencies by removing the `<dependency>....</dependency>` per dependency.
 
