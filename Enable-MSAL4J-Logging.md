@@ -6,4 +6,4 @@ To enable MSAL4J logging to java.util.logging, you simply need to drop slf4j-jdk
 
 The MSAL4J namespace is com.microsoft.aad.msal4j. Select the level of logging level desired (eg. FINE, FINEST) and verify that you see logs from com.microsoft.aad.msal4j
 
-Reference: [MSAL4J Logging wiki](Logging)
+Reference: [MSAL4J Logging wiki](https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-logging-java)
