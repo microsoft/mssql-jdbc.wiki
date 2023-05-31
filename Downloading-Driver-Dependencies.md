@@ -1,9 +1,6 @@
 # Prerequisites
 
-To get all driver dependencies, `git`, `maven` and an appropriate JDK version must all be installed on your machine.
-
-Maven download is found here: https://maven.apache.org/download.cgi<br>
-Maven installation instructions are found here: https://maven.apache.org/install.html
+To get all driver dependencies, `git`, [maven](https://maven.apache.org/download.cgi) and an appropriate JDK version must all be installed on your machine.
 
 # Download Driver Dependencies
 
@@ -20,17 +17,15 @@ git clone https://github.com/microsoft/mssql-jdbc.git
 cd /path/to/where/you/cloned/the/driver/project/mssql-jdbc
 ```
 
-3. Checkout the corresponding branch to the version of the driver used. eg. v11.2.3 is the 11.2.3 version branch of the driver
+3. The pom.xml file contains all dependencies of the driver in the `<dependencies>...</dependencies>` block. Use maven to download all the dependencies to `target/dependency` folder.
 
-
-
-```
-git checkout v11.2.3
-```
-
-5. Use maven to download all the JARs the driver depends on. The command below will download these dependencies to "target" directory of the project eg. It can be found at /path/to/cloned/driver/project/mssql-jdbc/target/dependency
+   **Please make sure to use the pom.xml associated with the version of the driver as you need the correct version of the dependent libraries for the release you are using to ensure correct functionality of the driver**.
 
 
 ```
-mvn dependency:copy-dependencies
+   <maven_installation_path>/bin/mvn dependency:copy-dependencies
 ```
+
+4. Once the dependent libraries are downloaded, add them to the CLASSPATH of your user application.
+
+
