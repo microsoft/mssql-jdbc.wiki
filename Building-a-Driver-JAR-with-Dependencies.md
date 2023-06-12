@@ -88,7 +88,7 @@ For clarity, the exact steps are the following:
 
 2. Copy your desired shaded driver build profile. In other words, copy the desired build profile that builds the driver with dependencies for your desired JDK version. Again, the corresponding profiles are listed below within code blocks.
 
-3. Paste your copied profile within the `<profiles></profiles>` tag pair eg. paste your profile on a new line under the first `<profiles>` tag. (Note that it's **<profiles>** not **<profile>** -- there is a 's'. If you do a search eg. CTRL-F for `<profiles>`, place your copied profile right under that.
+3. Paste your copied profile within the `<profiles></profiles>` tag pair eg. paste your profile on a new line under the first `<profiles>` tag. (Note that it's `<profiles>` and not `<profile>` -- there is a 's'. If you do a search eg. CTRL-F for `<profiles>`, place your copied profile right under the first match.
 
 4. Save the pom.xml file.
 
