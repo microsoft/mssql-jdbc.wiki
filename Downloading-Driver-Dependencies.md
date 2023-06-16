@@ -26,6 +26,4 @@ cd /path/to/where/you/cloned/the/driver/project/mssql-jdbc
    <maven_installation_path>/bin/mvn dependency:copy-dependencies
 ```
 
-4. Once the dependent libraries are downloaded, add them to the CLASSPATH of your user application.
-
-
+4. Dependent libraries will be downloaded and copied to the `target/dependency` subfolder. Add them to the CLASSPATH of your user application. This could be as simple as dropping them into a lib folder, but that depends on how the application is configured.
