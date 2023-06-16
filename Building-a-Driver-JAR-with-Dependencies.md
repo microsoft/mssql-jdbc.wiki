@@ -78,21 +78,32 @@ If the `azure-security-keyvault-keys` dependency is removed, the resulting list 
 
 # Building the shaded driver (Building a driver JAR with dependencies)
 
-Building a shaded driver JAR requires adding a build profile to the pom.xml of the driver project. To do so, we'll need to copy and paste one of the following four build profiles into the pom.xml file. Specifically, to add our shaded driver JAR build profile, we need to paste the profile within the the `<profiles></profiles>` tag pair in the pom.xml file. After the profile is added, we can then build the driver project with `mvn clean install -DskipTests -T C1 -Pshadedjre11` (note that this example uses the jre11 shaded profile). The four profiles are `shadedjre8`, `shadedjre11`, `shadedjre17` and `shadedjrelatest` as listed below. 
+Building a shaded driver JAR builds a single JAR files with all dependencies embedded in it. Make sure you have git, [maven](https://maven.apache.org/download.cgi) and an appropriate JDK version installed on your machine and you have cloned the source repository:
 
-**For `shadedjrelatest` replace the `XX` placeholders with the latest JDK version eg. As of writing this guide, the current latest JDK is 19 so replace `XX` with 19.**
+```
+git clone https://github.com/microsoft/mssql-jdbc.git
+```
+
+Next, we'll add a build profile to the pom.xml of the driver project. To do so, we'll need to copy and paste one of the following build profiles into the pom.xml file. Specifically, to add our shaded driver JAR build profile, we need to paste the profile within the `<profiles></profiles>` tag pair in the pom.xml file. After the profile is added, we can then build the driver project with the following command (note that this example uses the jre11 shaded profile):
+
+```
+mvn clean install -DskipTests -T C1 -Pshadedjre11
+```
+
+The profiles are `shadedjre8` and `shadedjre11` as listed below.
 
 For clarity, the exact steps are the following:
 
-1. After cloning the driver project, navigate to the root of the project directory. In here should be a file called `pom.xml`. Open this file in your favourite text editor.
+1. After cloning the driver project, navigate to the root of the project directory. In here should be a file called `pom.xml`. Open this file in your favorite text editor.
 
-2. Copy your desired shaded driver build profile. In other words, copy the desired build profile that builds the driver with dependencies for your desired JDK version. Again, the corresponding profiles are listed below within code blocks.
+2. Copy your desired shaded driver build profile. In other words, copy the desired build profile that builds the driver with dependencies for your desired JDK version (`shadedjre11` can be used for JDK 11 or higher). Again, the corresponding profiles are listed below within code blocks.
 
 3. Paste your copied profile within the `<profiles></profiles>` tag pair eg. paste your profile on a new line under the first `<profiles>` tag. (Note that it's `<profiles>` and not `<profile>` -- there is a 's'. If you do a search eg. CTRL-F for `<profiles>`, place your copied profile right under the first match.
 
 4. Save the pom.xml file.
 
-5. Run `mvn clean install -DskipTests -T C1 -P<your-shaded-profile>`
+5. Run `mvn clean install -DskipTests -T C1 -P<your-shaded-profile>`. The resulting JAR file will be in the `target` subfolder.
+
 * To build `shadedjre8`, run `mvn clean install -DskipTests -T C1 -Pshadedjre8`
 * To build `shadedjre11`, run `mvn clean install -DskipTests -T C1 -Pshadedjre11`
 
@@ -219,152 +230,6 @@ For clarity, the exact steps are the following:
                 		    </descriptorRefs>
                 		</configuration>
 
-                		<executions>
-                		    <execution>
-                		        <id>make-assembly</id>
-                		        <phase>package</phase>
-                		        <goals>
-                		            <goal>single</goal>
-                		        </goals>
-                		    </execution>
-                		</executions>
-            		</plugin>
-				</plugins>
-			</build>
-		</profile>
-```
-
-### shadedjre17
-
-```
-		<profile>
-			<id>shadedjre17</id>
-			<build>
-				<finalName>${project.artifactId}-${project.version}.jre17${releaseExt}</finalName>
-				<plugins>
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-compiler-plugin</artifactId>
-						<version>3.8.0</version>
-						<configuration>
-							<excludes>
-								<exclude>**/com/microsoft/sqlserver/jdbc/SQLServerJdbc42.java</exclude>
-							</excludes>
-							<source>17</source>
-							<target>17</target>
-						</configuration>
-					</plugin>
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-jar-plugin</artifactId>
-						<version>3.1.1</version>
-						<configuration>
-							<archive>
-								<manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
-								<manifestEntries>
-									<Automatic-Module-Name>com.microsoft.sqlserver.jdbc</Automatic-Module-Name>
-								</manifestEntries>
-							</archive>
-						</configuration>
-					</plugin>
-					<plugin>
-                		<groupId>org.apache.maven.plugins</groupId>
-                		<artifactId>maven-assembly-plugin</artifactId>
-                		<version>3.1.1</version>
-
-                		<configuration>
-                		    <descriptorRefs>
-                		        <descriptorRef>jar-with-dependencies</descriptorRef>
-                		    </descriptorRefs>
-                		</configuration>
-
-                		<executions>
-                		    <execution>
-                		        <id>make-assembly</id>
-                		        <phase>package</phase>
-                		        <goals>
-                		            <goal>single</goal>
-                		        </goals>
-                		    </execution>
-                		</executions>
-            		</plugin>
-				</plugins>
-			</build>
-		</profile>
-```
-
-### shadedjrelatest
-
-```
-		<profile>
-			<id>shadedjrelatest</id>
-			<activation>
-				<activeByDefault>true</activeByDefault>
-			</activation>
-			<build>
-				<finalName>${project.artifactId}-${project.version}.jre19${releaseExt}</finalName>
-				<plugins>
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-compiler-plugin</artifactId>
-						<version>3.8.0</version>
-						<configuration>
-							<excludes>
-								<exclude>**/com/microsoft/sqlserver/jdbc/SQLServerJdbc42.java</exclude>
-							</excludes>
-							<source>XX</source>
-							<target>XX</target>
-						</configuration>
-					</plugin>
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-jar-plugin</artifactId>
-						<version>3.1.1</version>
-						<configuration>
-							<archive>
-								<manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
-								<manifestEntries>
-									<Automatic-Module-Name>com.microsoft.sqlserver.jdbc</Automatic-Module-Name>
-								</manifestEntries>
-							</archive>
-						</configuration>
-					</plugin>
-					<plugin>
-                		<groupId>org.apache.maven.plugins</groupId>
-                		<artifactId>maven-assembly-plugin</artifactId>
-                		<version>3.1.1</version>
-
-                		<configuration>
-                		    <descriptorRefs>
-                		        <descriptorRef>jar-with-dependencies</descriptorRef>
-                		    </descriptorRefs>
-                		    <archive>
-                		        <manifest>
-                		            <mainClass>Main</mainClass>
-                		        </manifest>
-                		    </archive>
-                		</configuration>
-
-                		<executions>
-                		    <execution>
-                		        <id>make-assembly</id>
-                		        <phase>package</phase>
-                		        <goals>
-                		            <goal>single</goal>
-                		        </goals>
-                		    </execution>
-                		</executions>
-            		</plugin>
-					<plugin>
-                		<groupId>org.apache.maven.plugins</groupId>
-                		<artifactId>maven-assembly-plugin</artifactId>
-                		<version>3.1.1</version>
-
-                		<configuration>
-                		    <descriptorRefs>
-                		        <descriptorRef>jar-with-dependencies</descriptorRef>
-                		    </descriptorRefs>
-                		</configuration>
                 		<executions>
                 		    <execution>
                 		        <id>make-assembly</id>
