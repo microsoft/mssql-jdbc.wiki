@@ -84,6 +84,16 @@ Building a shaded driver JAR builds a single JAR files with all dependencies emb
 git clone https://github.com/microsoft/mssql-jdbc.git
 ```
 
+Next, we'll need to checkout the version of the driver to build. For example, the current stable release version of the driver JAR (as of writing this guide) is `12.2.0` but that will change in the future. The driver versioning for the checkout process is named according to `v<major-version>.<minor-version>.<patch-version>`. In order to checkout `12.2.0` version of the driver and future driver versions, navigate to the root of the cloned driver repository and execute the following git command for the driver versions you want:
+
+```
+git checkout v<major-version>.<minor-version>.<patch-version>
+
+ie. For a driver versioned 12.2.0: 
+
+git checkout v12.2.0
+```
+
 Next, we'll add a build profile to the pom.xml of the driver project. To do so, we'll need to copy and paste one of the following build profiles into the pom.xml file. Specifically, to add our shaded driver JAR build profile, we need to paste the profile within the `<profiles></profiles>` tag pair in the pom.xml file. After the profile is added, we can then build the driver project with the following command (note that this example uses the jre11 shaded profile):
 
 ```
@@ -94,15 +104,29 @@ The profiles are `shadedjre8` and `shadedjre11` as listed below.
 
 For clarity, the exact steps are the following:
 
-1. After cloning the driver project, navigate to the root of the project directory. In here should be a file called `pom.xml`. Open this file in your favorite text editor.
+1. Clone the driver project.
 
-2. Copy your desired shaded driver build profile. In other words, copy the desired build profile that builds the driver with dependencies for your desired JDK version (`shadedjre11` can be used for JDK 11 or higher). Again, the corresponding profiles are listed below within code blocks.
+```
+git clone https://github.com/microsoft/mssql-jdbc.git
+```
 
-3. Paste your copied profile within the `<profiles></profiles>` tag pair eg. paste your profile on a new line under the first `<profiles>` tag. (Note that it's `<profiles>` and not `<profile>` -- there is a 's'. If you do a search eg. CTRL-F for `<profiles>`, place your copied profile right under the first match.
+2. Navigate to the root of the cloned driver repository. Checkout the version of the driver you want. If you want driver version `12.2.0`, prepend a 'v' to the driver version and supply that to the command below. Eg. use `v12.2.0` in the command below.
 
-4. Save the pom.xml file.
+```
+git checkout <driver-version>
 
-5. Run `mvn clean install -DskipTests -T C1 -P<your-shaded-profile>`. The resulting JAR file will be in the `target` subfolder.
+eg. git checkout v12.2.0
+```
+
+3. Next, navigate to the root of the project directory. In here should be a file called `pom.xml`. Open this file in your favorite text editor.
+
+4. Copy your desired shaded driver build profile. In other words, copy the desired build profile that builds the driver with dependencies for your desired JDK version (`shadedjre11` can be used for JDK 11 or higher). Again, the corresponding profiles are listed below within code blocks.
+
+5. Paste your copied profile within the `<profiles></profiles>` tag pair eg. paste your profile on a new line under the first `<profiles>` tag. (Note that it's `<profiles>` and not `<profile>` -- there is a 's'. If you do a search eg. CTRL-F for `<profiles>`, place your copied profile right under the first match.
+
+6. Save the pom.xml file.
+
+7. Run `mvn clean install -DskipTests -T C1 -P<your-shaded-profile>`. The resulting JAR file will be in the `target` subfolder.
 
 * To build `shadedjre8`, run `mvn clean install -DskipTests -T C1 -Pshadedjre8`
 * To build `shadedjre11`, run `mvn clean install -DskipTests -T C1 -Pshadedjre11`
