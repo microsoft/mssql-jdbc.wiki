@@ -1,21 +1,22 @@
 # Prerequisites
 
-To get all driver dependencies, `git`, [maven](https://maven.apache.org/download.cgi) and an appropriate JDK version must all be installed on your machine.
+To get all driver dependencies, [maven](https://maven.apache.org/download.cgi) and an appropriate JDK version must all be installed on your machine.
 
-# Download Driver Dependencies
+# Download Driver pox.xml file
 
-1. Clone mssql-jdbc repo
+1. Browse to https://github.com/microsoft/mssql-jdbc/blob/v12.2.0/pom.xml, and select the version-appropriate tag matching your driver version.
+    
+    ![image](https://github.com/microsoft/mssql-jdbc/assets/26262303/a7520fad-4429-4947-9ecf-b0d1f039b27b)
 
-```
-git clone https://github.com/microsoft/mssql-jdbc.git
-```
+    Or go to `https://raw.githubusercontent.com/microsoft/mssql-jdbc/v<Major>.<Minor>.<Revision>/pom.xml`, replacing the `<Major>`, `<Minor>`, and `<Revision>` with the relevant numbers for your driver version. Example: [https://raw.githubusercontent.com/microsoft/mssql-jdbc/v12.2.0/pom.xml](https://raw.githubusercontent.com/microsoft/mssql-jdbc/v12.2.0/pom.xml)
 
-2. Goto the project root
+    Download/Save the pom.xml file to an empty folder.
 
+2. Open a command prompt and change to the folder you saved the pom.xml
 
-```
-cd /path/to/where/you/cloned/the/driver/project/mssql-jdbc
-```
+    ```
+    cd /path/to/where/you/saved/the/pom.xml/
+    ```
 
 3. The pom.xml file contains all dependencies of the driver in the `<dependencies>...</dependencies>` block. Use maven to download all the dependencies to `target/dependency` folder.
 
