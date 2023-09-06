@@ -20,11 +20,12 @@ To get all driver dependencies, [maven](https://maven.apache.org/download.cgi) a
 
 3. The pom.xml file contains all dependencies of the driver in the `<dependencies>...</dependencies>` block. Use maven to download all the dependencies to `target/dependency` folder.
 
-   **Please make sure to use the pom.xml associated with the version of the driver as you need the correct version of the dependent libraries for the release you are using to ensure correct functionality of the driver**.
+    **Please make sure to use the pom.xml associated with the version of the driver as you need the correct version of the dependent libraries for the release you are using to ensure correct functionality of the driver**.
 
+    Run the following `mvn` command:
 
-```
-   <maven_installation_path>/bin/mvn dependency:copy-dependencies
-```
+    ```
+    <maven_installation_path>/bin/mvn dependency:copy-dependencies
+    ```
 
 4. Dependent libraries will be downloaded and copied to the `target/dependency` subfolder. Add them to the CLASSPATH of your user application. This could be as simple as dropping them into a lib folder, but that depends on how the application is configured.
