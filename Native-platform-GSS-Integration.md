@@ -5,7 +5,7 @@ The following is a code example of how to use native platform GSS with the drive
 GSSCredential credential = GSSManager.getInstance().createCredential(null, GSSCredential.DEFAULT_LIFETIME, new Oid("1.2.840.113554.1.2.2"), GSSCredential.ACCEPT_ONLY);
 
     SQLServerDataSource ds = new SQLServerDataSource();
-    dataSource.setURL("jdbc:sqlserver://<your-server-name>;databaseName=<your-database-name>;integratedSecurity=true;authenticationScheme=JavaKerberos;");
+    ds.setURL("jdbc:sqlserver://<your-server-name>;databaseName=<your-database-name>;integratedSecurity=true;authenticationScheme=JavaKerberos;");
     ds.setGSSCredentials(credential);
     ds.getConnection();
 
