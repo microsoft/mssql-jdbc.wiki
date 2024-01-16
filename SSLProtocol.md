@@ -14,9 +14,9 @@ ds.setDatabaseName("master");
 ds.setSSLProtocol("TLS");
 SQLServerConnection con = (SQLServerConnection) ds.getConnection();
 ```
-`TLS`, `TLSv1`, `TLSv1.1`, `TLSv1.2` are the supported protocol labels. The value of the property is used as the protocol on the `SSLContext.getInstance` method. `SSLContext.getInstance` method might behave differently depending on the JVM. We recommend reading about this method and the protocol labels before using the `sslProtocol` property. The following table demonstrates the enabled protocols with Oracle, IBM, and SAP. 
+`TLS`, `TLSv1`, `TLSv1.1`, `TLSv1.2` are the supported protocol labels. The value of the property is used as the protocol on the `SSLContext.getInstance` method. `SSLContext.getInstance` method might behave differently depending on the JVM. We recommend reading about this method and the protocol labels before using the `sslProtocol` property. The following table demonstrates the enabled protocols with Oracle, IBM, and SAP Java runtimes. 
 
-|Protocol Label|ORACLE|IBM|SAP|
+|Protocol Label|ORACLE JVM|IBM JVM|SAP JVM|
 |:------:|:--:|:-----:|:----------|
 |**TLS**|TLSv1, TLSv1.1, TLSv1.2|TLSv1|TLSv1, TLSv1.1, TLSv1.2|
 |**TLSv1**|TLSv1|TLSv1|TLSv1|
