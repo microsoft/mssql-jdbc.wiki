@@ -2,7 +2,7 @@
 
 To get all driver dependencies, [maven](https://maven.apache.org/download.cgi) and an appropriate JDK version must all be installed on your machine.
 
-# Download Driver pox.xml file
+# Download Driver pom.xml file
 
 1. Browse to https://github.com/microsoft/mssql-jdbc/blob/v12.2.0/pom.xml, and select the version-appropriate tag matching your driver version.
     
